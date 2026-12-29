@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book — Zen Single Sheet · beta-14</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;background:#06333B;color:#06333B;min-height:100vh;
+background:radial-gradient(900px 500px at 50% -10%,#0A5563,#06333B 65%)}
+:root{--deep:#06333B;--mid:#0A5563;--aqua:#14B8A6;--ivory:#FBFAF6}
+button{font:inherit;cursor:pointer}
+header{max-width:860px;margin:auto;padding:26px 24px 8px;display:flex;align-items:center;gap:12px;color:var(--ivory)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:20px}
+.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.22em;color:#8fe8db}
+.sp{flex:1}.quiet{background:none;border:1px solid #ffffff33;color:#dff3f0;border-radius:99px;padding:7px 13px;font-size:12px}
+.quiet:hover{border-color:var(--aqua);color:#fff}.quiet b{color:var(--aqua)}
+.progress{max-width:860px;margin:14px auto 0;padding:0 24px;display:flex;gap:6px}
+.progress i{flex:1;height:3px;border-radius:99px;background:#ffffff26;cursor:pointer}.progress i.on{background:var(--aqua)}
+main{max-width:860px;margin:auto;padding:22px 24px 120px}
+.sheet{background:var(--ivory);border-radius:10px;box-shadow:0 30px 80px #00000055;padding:64px 72px;min-height:62vh;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.18em;color:var(--mid);text-align:center}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:52px;line-height:1.05;text-align:center;margin:16px 0}
+.lede{font-size:20px;line-height:1.65;text-align:center;color:#33545c;max-width:560px;margin:auto}
+.rule{width:56px;height:3px;background:var(--aqua);border-radius:99px;margin:34px auto}
+p{font-size:17px;line-height:1.8;color:#33545c;max-width:600px;margin:18px auto}
+h2{font-family:Fraunces,serif;text-align:center;margin-top:40px}
+.synced{border-bottom:2px dashed var(--aqua);cursor:pointer;padding-bottom:1px}.synced:hover{background:#14b8a61c}
+.synced:after{content:" $";font-family:"JetBrains Mono";font-size:11px;color:var(--mid)}
+.center{text-align:center}.muted{color:#8aa0a6;font-size:13px}
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#05262dee;backdrop-filter:blur(10px);
+border:1px solid #ffffff26;border-radius:99px;padding:8px;display:flex;gap:6px;align-items:center;color:#dff3f0;box-shadow:0 16px 40px #0006;z-index:5}
+.dock button{background:none;border:0;color:#dff3f0;border-radius:99px;padding:9px 15px;font-size:13px}
+.dock button:hover{background:#ffffff16}.dock .go{background:var(--aqua);color:#04262c;font-weight:700}
+.dock .count{font-size:12px;padding:0 8px;color:#9fcac4}
+kbd{font-family:"JetBrains Mono";font-size:10px;background:#ffffff1c;border:1px solid #ffffff2e;border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+.overlay{position:fixed;inset:0;background:#04262ccc;backdrop-filter:blur(6px);display:none;place-items:center;z-index:10;padding:20px}
+.overlay.open{display:grid}
+.modal{background:var(--ivory);border-radius:20px;max-width:560px;width:100%;padding:30px;box-shadow:0 30px 80px #0008;max-height:88vh;overflow:auto}
+.modal h2{text-align:left;margin:6px 0}.modal p{margin:10px 0;font-size:15px}
+.tag{font-family:"JetBrains Mono";font-size:10px;color:var(--mid);background:#e6f6f3;padding:3px 8px;border-radius:99px}
+textarea{width:100%;border:1px solid #cfddd9;border-radius:12px;padding:12px;font:inherit;font-size:16px;line-height:1.5}
+.aqua{background:var(--aqua);color:#04262c;border:0;border-radius:99px;padding:11px 20px;font-weight:700}
+.ghost{background:#fff;border:1px solid #cfddd9;border-radius:99px;padding:11px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.diff{background:#f3f7f5;border-radius:12px;padding:14px;font-size:14px;line-height:1.7}.del{text-decoration:line-through;color:#b42318}.add{color:#0a7a6d;font-weight:600}
+.indexList button{display:flex;width:100%;justify-content:space-between;background:none;border:0;border-bottom:1px solid #e6ece9;padding:15px 4px;font-size:16px;text-align:left}
+.indexList button:hover{color:var(--mid)}.indexList span{color:#8aa0a6;font-size:12px}
+.toast{position:fixed;top:22px;left:50%;transform:translate(-50%,-80px);background:var(--ivory);color:var(--deep);padding:12px 20px;border-radius:99px;transition:.3s;z-index:20;font-size:13px;font-weight:600;box-shadow:0 12px 30px #0005}
+.toast.show{transform:translate(-50%,0)}
+.waitingCard{border:1px solid #e0e8e4;border-radius:16px;padding:18px;margin:14px 0;background:#fff}
+@media(max-width:640px){.sheet{padding:40px 26px}h1{font-size:38px}.dock button{padding:9px 10px}}
+</style></head><body>
+<header>
+ <div class="logo"><svg width="36" height="30" viewBox="0 0 48 38" fill="none" aria-label="Aqua Book logo"><path d="M24 8C19 4 12 3 4 5v27c8-2 15-1 20 3 5-4 12-5 20-3V5c-8-2-15-1-20 3Z" fill="#FBFAF6"/><path d="M24 8v27" stroke="#0A5563" stroke-width="2"/><path d="M24 4c3 4 5 6.5 5 9a5 5 0 1 1-10 0c0-2.5 2-5 5-9Z" fill="#14B8A6"/></svg>
+ <span>Aqua Book<small>ZEN SINGLE SHEET</small></span></div>
+ <div class="sp"></div>
+ <button class="quiet" onclick="openModal('index')">Index <kbd>i</kbd></button>
+ <button class="quiet" onclick="openModal('waiting')">Waiting for you <b id="waitBadge"></b> <kbd>w</kbd></button>
+ <button class="quiet" onclick="openModal('orgs')">Workstation ▾</button>
+</header>
+<div class="progress" id="progress"></div>
+<main><article class="sheet" id="sheet"></article>
+<p class="center muted" style="color:#9fcac4;margin-top:20px">One sheet. One thought. <kbd>←</kbd><kbd>→</kbd> turn · <kbd>e</kbd> edit $ artifact · <kbd>w</kbd> waiting · <kbd>Esc</kbd> close</p></main>
+
+<nav class="dock">
+ <button onclick="step(-1)">← Prev</button><span class="count" id="count"></span><button onclick="step(1)">Next →</button>
+ <button onclick="editCurrent()">✎ Edit $ <kbd>e</kbd></button>
+ <button class="go" onclick="openModal('waiting')">Waiting <span id="dockWait"></span></button>
+</nav>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const artifacts={
+ pitch:{label:"$one_sentence_pitch",value:"Luxury yacht days in Orange County, booked in one message.",uses:14},
+ title:{label:"$project_title",value:"Orange Yachts",uses:22},
+ cta:{label:"$primary_cta",value:"DM “VOYAGE” to reserve your date",uses:9},
+ price:{label:"$starting_price",value:"From $1,450 / 4 hours",uses:6}
+};
+const S=(k)=>`<span class="synced" data-art="${k}" onclick="openEdit('${k}')" title="Synced artifact — click to edit everywhere"></span>`;
+const nodes=[
+ {title:"Cover",kicker:"# PROJECT · SHEET 01 OF 05",art:"pitch",body:`<h1>${S("title")}</h1><p class="lede">${S("pitch")}</p><div class="rule"></div><p class="center">A living book for one project.<br>Humans write. Agents propose. Nothing ships unapproved.</p><p class="center muted">${S("cta")}</p>`},
+ {title:"Offer",kicker:"## OFFER · SHEET 02 OF 05",art:"price",body:`<h1>The offer</h1><p class="lede">${S("pitch")}</p><div class="rule"></div><p>Half-day and sunset charters with captain and fuel included. ${S("price")}.</p><p class="center">${S("cta")}</p>`},
+ {title:"Brand",kicker:"## BRAND · SHEET 03 OF 05",art:"pitch",body:`<h1>Dark luxury,<br>at sunset.</h1><p class="lede">Orange leads. Type is large and bold. Never small print.</p><div class="rule"></div><p>Our signature line lives in one place — <b>$one_sentence_pitch</b> — and flows to the cover, bio, deck and site:</p><p class="center" style="font-family:Fraunces,serif;font-size:22px">“${S("pitch")}”</p>`},
+ {title:"Operations",kicker:"## OPERATIONS · SHEET 04 OF 05",art:"cta",body:`<h1>Calm operations</h1><p class="lede">Every DM becomes a tracked lead. Agents draft; you approve.</p><div class="rule"></div><p>18 open leads · 92% answered within the hour · 4.9★ guest rating.</p><p class="center">${S("cta")}</p>`},
+ {title:"Roadmap",kicker:"## ROADMAP · SHEET 05 OF 05",art:"title",body:`<h1>Roadmap</h1><p class="lede">${S("title")} enters Orange County, then grows into reselling and nautical marketing.</p><div class="rule"></div><p>✓ Brand pack &nbsp;·&nbsp; ✓ Lead tracker<br>○ First 10 charters &nbsp;·&nbsp; ○ Three marina partners</p>`}
+];
+let cur=0,editing="pitch";
+let proposals=[
+ {id:1,agent:"Wally",title:"Tighten the pitch for Instagram bio",why:"The bio truncates on mobile; pitch + CTA overflow.",diff:`<span class="del">Luxury yacht days in Orange County, booked in one message.</span><br><span class="add">Orange County yacht days — one DM to book. 🌅</span>`,status:"waiting"},
+ {id:2,agent:"Wally",title:"Sunset premium +15% Fri–Sun",why:"Sunset slots sold out three weekends in a row.",diff:`<span class="add">+ Sunset premium shown beside $starting_price</span>`,status:"waiting"},
+ {id:3,agent:"Scout",title:"New node: Marina partners",why:"Three marinas accept charter partners; contacts attached.",diff:`<span class="add">+ ### Marina partners under Roadmap</span>`,status:"waiting"}
+];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function syncAll(){document.querySelectorAll("[data-art]").forEach(el=>el.textContent=artifacts[el.dataset.art].value)}
+function waiting(){return proposals.filter(p=>p.status==="waiting").length}
+function go(i){cur=Math.max(0,Math.min(nodes.length-1,i));const n=nodes[cur];
+ $("#sheet").innerHTML=`<div class="kicker">${n.kicker}</div>${n.body}`;
+ $("#count").textContent=(cur+1)+" / "+nodes.length;
+ $("#progress").innerHTML=nodes.map((_,j)=>`<i class="${j<=cur?'on':''}" onclick="go(${j})" title="${nodes[j].title}"></i>`).join("");
+ $("#waitBadge").textContent=waiting()||"";$("#dockWait").textContent=waiting()?"("+waiting()+")":"";syncAll()}
+function step(d){go(cur+d)}
+function openModal(kind){const m=$("#modal");
+ if(kind==="index")m.innerHTML=`<span class="tag">INDEX</span><h2>Orange Yachts — the book</h2><div class="indexList">${nodes.map((n,i)=>`<button onclick="closeModal();go(${i})">${n.title}<span>sheet 0${i+1}</span></button>`).join("")}</div><p class="muted">Press <kbd>1</kbd>–<kbd>5</kbd> to jump straight to a sheet.</p>`;
+ if(kind==="orgs")m.innerHTML=`<span class="tag">ORGANIZATIONS</span><h2>Your books</h2><div class="indexList">
+   <button onclick="closeModal();toast('Already reading Orange Yachts')">Workstation / Orange Yachts <span>current</span></button>
+   <button onclick="closeModal();toast('AgentDataRoom book — mock switch')">Workstation / AgentDataRoom <span>book</span></button>
+   <button onclick="closeModal();toast('Harbor CRM book — mock switch')">Orange County / Harbor CRM <span>guest</span></button></div>`;
+ if(kind==="waiting")m.innerHTML=`<span class="tag">WAITING FOR YOU</span><h2>${waiting()?waiting()+" proposals need you":"All clear 🌊"}</h2>
+   <p>Agents propose. You decide. Approved changes apply to the book instantly.</p>`+
+   proposals.map(p=>`<div class="waitingCard"><span class="tag">${p.agent}</span><h2 style="font-size:20px">${p.title}</h2><p>${p.why}</p><div class="diff">${p.diff}</div>
+   ${p.status==="waiting"?`<div class="row"><button class="aqua" onclick="decide(${p.id},'approved')">Approve</button><button class="ghost" onclick="decide(${p.id},'rejected')">Reject</button></div>`
+   :`<p style="font-weight:700;color:${p.status==='approved'?'#0a7a6d':'#b42318'}">${p.status==='approved'?'✓ Approved — live in the book':'✕ Rejected'}</p>`}</div>`).join("");
+ $("#overlay").classList.add("open")}
+function closeModal(){$("#overlay").classList.remove("open")}
+function openEdit(k){editing=k;const a=artifacts[k];
+ $("#modal").innerHTML=`<span class="tag">SYNCED ARTIFACT $</span><h2>${a.label}</h2>
+ <p>Used in <b>${a.uses} places</b> — cover, sheets, deck, site, bio. Edit once; it propagates everywhere.</p>
+ <textarea id="artEdit" rows="3">${a.value}</textarea>
+ <div class="row"><button class="aqua" onclick="saveArtifact()">Save & propagate</button><button class="ghost" onclick="closeModal()">Cancel</button></div>`;
+ $("#overlay").classList.add("open");setTimeout(()=>$("#artEdit").focus(),50)}
+function editCurrent(){openEdit(nodes[cur].art)}
+function saveArtifact(){const v=$("#artEdit").value.trim();if(!v)return toast("Artifact cannot be empty");
+ artifacts[editing].value=v;closeModal();syncAll();toast(`✓ ${artifacts[editing].label} updated in ${artifacts[editing].uses} places`)}
+function decide(id,s){const p=proposals.find(x=>x.id===id);p.status=s;
+ if(s==="approved"&&id===1)artifacts.pitch.value="Orange County yacht days — one DM to book. 🌅";
+ syncAll();openModal("waiting");go(cur);toast(s==="approved"?"✓ Approved — applied to the book":"Proposal rejected")}
+document.addEventListener("keydown",e=>{
+ if(/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key==="Escape")closeModal();return}
+ if(e.key==="ArrowRight"||e.key==="j"||e.key===" ") {e.preventDefault();step(1)}
+ else if(e.key==="ArrowLeft"||e.key==="k")step(-1);
+ else if(e.key==="e")editCurrent();
+ else if(e.key==="w")openModal("waiting");
+ else if(e.key==="i")openModal("index");
+ else if(e.key==="Escape")closeModal();
+ else if(/^[1-5]$/.test(e.key))go(+e.key-1)});
+go(0);
+</script></body></html>
